@@ -6,13 +6,20 @@
 <title>Walvio | Your vision for wealth.</title>
 <meta
   name="description"
-  content="Walvio helps you understand your money, forecast cashflow, and make better financial decisions with clarity."
+  content="Walvio is a cashflow planner for freelancers and the self-employed. Plan your month and see cash gaps before they happen."
 />
 <meta
   name="keywords"
   content="Walvio, personal finance, cashflow forecast, expense tracking, financial clarity, wealth planning"
 />
-<meta name="theme-color" content="#07111f" />
+<meta name="theme-color" content="#0A1630" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta property="og:image" content="https://walvio.app/assets/brand/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="https://walvio.app/assets/brand/og-image.png" />
 <meta property="og:title" content="Walvio | Your vision for wealth." />
 <meta
   property="og:description"
@@ -24,939 +31,737 @@
 <meta name="twitter:title" content="Walvio | Your vision for wealth." />
 <meta
   name="twitter:description"
-  content="See where your money goes, predict future cash flow, and make financial decisions with confidence."
+  content="Irregular income, regular bills. Walvio plans your month and warns you about cash gaps before they happen."
 />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
 :root {
-  --bg: #07111f;
-  --bg-soft: #0b1526;
-  --panel: #101c2f;
-  --panel-strong: #16263d;
-  --text: #f8fafc;
-  --muted: #9fb2c8;
-  --muted-strong: #c2d2e4;
-  --accent: #35c6c0;
-  --accent-2: #2f80ed;
-  --border: rgba(255,255,255,0.08);
-  --border-strong: rgba(53,198,192,0.24);
-  --shadow-soft: 0 24px 80px rgba(3, 10, 20, 0.34);
-  --shadow-glow: 0 20px 60px rgba(53, 198, 192, 0.18);
-  --radius-sm: 18px;
-  --radius-md: 22px;
-  --radius-lg: 28px;
-  --radius-xl: 36px;
-  --container: 1160px;
+  --ink: #0A1630;
+  --ink-2: #0F1F3F;
+  --ink-3: #162a52;
+  --navy: #12213F;
+  --paper: #F4F7FB;
+  --white: #FFFFFF;
+  --blue: #2F7FD8;
+  --blue-deep: #1D4F98;
+  --blue-sky: #4FADEB;
+  --teal: #3DB5B2;
+  --teal-light: #7DD6E8;
+  --amber: #F2A541;
+  --slate: #56657F;
+  --mist: #A7B6CE;
+  --line: #DCE3EE;
+  --line-dark: rgba(167, 182, 206, 0.16);
+  --brand-gradient: linear-gradient(120deg, #4FADEB 0%, #2F7FD8 38%, #3DB5B2 100%);
+  --container: 1180px;
+  --gutter: 16px;
+  --radius: 14px;
+  --radius-lg: 24px;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  font-family: Inter, Arial, sans-serif;
-  color: var(--text);
-  background:
-    radial-gradient(circle at top left, rgba(53, 198, 192, 0.2), transparent 26%),
-    radial-gradient(circle at top right, rgba(47, 128, 237, 0.18), transparent 30%),
-    radial-gradient(circle at 50% 30%, rgba(53, 198, 192, 0.06), transparent 30%),
-    linear-gradient(180deg, #07111f 0%, #091322 42%, #07111f 100%);
+  font-family: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--navy);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01";
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-  background-size: 120px 120px;
-  mask-image: radial-gradient(circle at center, black 35%, transparent 82%);
-  opacity: 0.2;
-}
+a { color: inherit; }
+img, svg { display: block; max-width: 100%; }
+button, input { font: inherit; }
 
-a {
-  color: inherit;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-button,
-input {
-  font: inherit;
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 .sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 
-.site-shell {
-  position: relative;
-  overflow: hidden;
-}
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
 
 .container {
-  width: min(calc(100% - 36px), var(--container));
+  width: min(calc(100% - var(--gutter) * 2), var(--container));
   margin: 0 auto;
 }
 
+/* ---------- Type scale ---------- */
+h1, h2, h3 { margin: 0; color: inherit; }
+
+.display {
+  font-size: clamp(42px, 7.4vw, 84px);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.h2 {
+  font-size: clamp(32px, 4.6vw, 54px);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.h3 {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  font-size: clamp(18px, 2vw, 21px);
+  line-height: 1.55;
+  color: var(--slate);
+  max-width: 34em;
+  margin: 0;
+}
+
+.section-label {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.on-dark { color: var(--white); }
+.on-dark .lead { color: var(--mist); }
+.on-dark .section-label { color: var(--teal-light); }
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.button-primary {
+  color: var(--ink);
+  background: var(--teal-light);
+}
+.button-primary:hover { background: #9fe3ef; }
+
+.button-ghost {
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.22);
+  background: transparent;
+}
+.button-ghost:hover { border-color: rgba(255, 255, 255, 0.5); }
+
+.button[disabled] { opacity: 0.7; cursor: wait; }
+
+/* ---------- Top bar ---------- */
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 30;
-  backdrop-filter: blur(18px);
-  background: rgba(7, 17, 31, 0.62);
-  border-bottom: 1px solid rgba(255,255,255,0.05);
+  z-index: 40;
+  background: rgba(10, 22, 48, 0.86);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid var(--line-dark);
 }
 
 .topbar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  padding: 16px 0;
+  gap: 20px;
+  min-height: 68px;
 }
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  text-decoration: none;
-}
+.brand { display: inline-flex; text-decoration: none; }
+.brand-logo { height: 30px; width: auto; }
 
-.logo-mark {
-  width: 46px;
-  height: 46px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, var(--accent-2), var(--accent));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 25px;
-  font-weight: 900;
-  box-shadow: var(--shadow-glow);
-}
-
-.brand-copy strong {
-  display: block;
-  font-size: 19px;
-  letter-spacing: -0.03em;
-}
-
-.brand-copy span {
-  display: block;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.nav {
-  display: none;
-  align-items: center;
-  gap: 24px;
-}
-
+.nav { display: none; align-items: center; gap: 30px; }
 .nav a {
-  color: var(--muted);
+  color: var(--mist);
+  font-size: 15px;
+  font-weight: 500;
   text-decoration: none;
-  font-size: 14px;
   transition: color 0.2s ease;
 }
+.nav a:hover { color: var(--white); }
+.nav .button { min-height: 42px; padding: 0 18px; font-size: 15px; color: var(--ink); }
 
-.nav a:hover,
-.nav a:focus-visible {
-  color: var(--text);
-}
+.topbar-cta { min-height: 40px; padding: 0 16px; font-size: 15px; }
 
-.nav-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.08);
-  color: var(--text);
-  text-decoration: none;
-}
-
+/* ---------- Hero ---------- */
 .hero {
-  padding: 40px 0 44px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 520px at 85% 10%, rgba(47, 127, 216, 0.28), transparent 60%),
+    radial-gradient(700px 420px at 100% 90%, rgba(61, 181, 178, 0.16), transparent 60%),
+    var(--ink);
+  color: var(--white);
+  padding: 56px 0 72px;
 }
 
 .hero-grid {
   display: grid;
-  gap: 30px;
+  gap: 48px;
   align-items: center;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 14px;
-  border-radius: 999px;
-  background: rgba(53, 198, 192, 0.12);
-  border: 1px solid rgba(53, 198, 192, 0.2);
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
+.hero .display { max-width: 11em; }
 
-.hero h1,
-.section-heading h2,
-.cta-panel h2 {
-  margin: 18px 0 18px;
-  font-size: clamp(46px, 12vw, 88px);
-  line-height: 0.94;
-  letter-spacing: -0.065em;
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, #ffffff 15%, #96fbf4 45%, #35c6c0 72%, #2f80ed 100%);
+.hero .display .grad {
+  background: var(--brand-gradient);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
 }
 
-.hero p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 18px;
-  line-height: 1.65;
-  max-width: 640px;
-}
-
-.hero-lead {
-  color: var(--muted-strong);
-  font-size: clamp(20px, 4.8vw, 28px);
-  line-height: 1.35;
-  margin-bottom: 16px;
-}
+.hero .lead { margin-top: 24px; }
 
 .hero-actions {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 28px;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 54px;
-  padding: 0 24px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  text-decoration: none;
-  font-weight: 700;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-}
-
-.button:hover,
-.button:focus-visible {
-  transform: translateY(-2px);
-}
-
-.button-primary {
-  color: #05111d;
-  background: linear-gradient(135deg, #97faf4, #35c6c0 55%, #2f80ed);
-  box-shadow: 0 18px 40px rgba(53, 198, 192, 0.28);
-}
-
-.button-secondary {
-  color: var(--text);
-  background: rgba(255,255,255,0.04);
-  border-color: rgba(255,255,255,0.1);
-}
-
-.hero-meta {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex-wrap: wrap;
   gap: 12px;
-  margin-top: 28px;
+  margin-top: 36px;
 }
 
-.stat-card,
-.panel,
-.feature-card,
-.step-card,
-.trust-card,
-.mockup-card {
-  position: relative;
-  overflow: hidden;
-  background:
-    linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)),
-    var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-soft);
-}
-
-.stat-card {
-  padding: 18px;
-}
-
-.stat-card strong {
-  display: block;
-  font-size: 28px;
-  letter-spacing: -0.04em;
-}
-
-.stat-card span {
-  display: block;
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.hero-visual {
-  padding: 18px;
-}
-
-.hero-visual::before,
-.panel::before,
-.feature-card::before,
-.step-card::before,
-.trust-card::before,
-.mockup-card::before {
-  content: "";
-  position: absolute;
-  inset: auto -80px -90px auto;
-  width: 180px;
-  height: 180px;
-  background: radial-gradient(circle, rgba(53, 198, 192, 0.24), transparent 65%);
-  pointer-events: none;
-}
-
-.dashboard {
-  padding: 18px;
-  border-radius: var(--radius-xl);
-  background:
-    linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)),
-    rgba(8, 16, 29, 0.82);
-  border: 1px solid rgba(255,255,255,0.08);
-}
-
-.dashboard-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.dashboard-title strong {
-  display: block;
-  font-size: 16px;
-}
-
-.dashboard-title span,
-.mini-label {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.pulse {
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  background: var(--accent);
-  box-shadow: 0 0 0 0 rgba(53, 198, 192, 0.45);
-  animation: pulse 2.4s infinite;
-}
-
-.dashboard-balance {
-  padding: 18px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, rgba(53,198,192,0.14), rgba(47,128,237,0.14));
-  border: 1px solid rgba(255,255,255,0.07);
-}
-
-.dashboard-balance strong {
-  display: block;
-  margin-top: 8px;
-  font-size: clamp(30px, 8vw, 42px);
-  letter-spacing: -0.05em;
-}
-
-.chart {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  align-items: end;
-  gap: 10px;
-  height: 160px;
-  margin: 18px 0;
-}
-
-.chart span {
-  display: block;
-  border-radius: 999px 999px 16px 16px;
-  background: linear-gradient(180deg, rgba(151,250,244,0.95), rgba(47,128,237,0.55));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
-  animation: rise 1.2s ease both;
-}
-
-.chart span:nth-child(1) { height: 38%; animation-delay: 0.1s; }
-.chart span:nth-child(2) { height: 56%; animation-delay: 0.2s; }
-.chart span:nth-child(3) { height: 48%; animation-delay: 0.3s; }
-.chart span:nth-child(4) { height: 70%; animation-delay: 0.4s; }
-.chart span:nth-child(5) { height: 82%; animation-delay: 0.5s; }
-.chart span:nth-child(6) { height: 94%; animation-delay: 0.6s; }
-
-.dashboard-grid {
-  display: grid;
-  gap: 12px;
-}
-
-.dashboard-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 18px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.05);
-}
-
-.dashboard-row strong {
-  display: block;
-  font-size: 15px;
-}
-
-.dashboard-row span {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.dashboard-pill {
-  padding: 8px 12px;
-  border-radius: 999px;
-  color: var(--accent);
-  background: rgba(53, 198, 192, 0.1);
-  font-weight: 700;
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-.section {
-  padding: 34px 0;
-}
-
-.section-heading {
-  max-width: 720px;
-  margin-bottom: 26px;
-}
-
-.section-heading h2 {
-  font-size: clamp(34px, 8vw, 60px);
-  margin-bottom: 14px;
-}
-
-.section-heading p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 18px;
-  line-height: 1.65;
-}
-
-.problem-grid,
-.solution-grid,
-.steps-grid,
-.feature-grid,
-.trust-grid,
-.footer-grid {
-  display: grid;
-  gap: 18px;
-}
-
-.problem-panel,
-.panel,
-.feature-card,
-.step-card,
-.trust-card,
-.mockup-card,
-.cta-panel {
-  padding: 24px;
-}
-
-.problem-list,
-.trust-list {
-  display: grid;
-  gap: 12px;
-  margin: 20px 0 0;
-}
-
-.list-item {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  color: var(--muted-strong);
-}
-
-.list-item::before {
-  content: "";
-  flex: 0 0 10px;
-  width: 10px;
-  height: 10px;
-  margin-top: 8px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 0 5px rgba(53, 198, 192, 0.08);
-}
-
-.problem-emphasis {
-  display: grid;
-  gap: 12px;
-}
-
-.signal-card {
-  padding: 20px;
-  border-radius: var(--radius-md);
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.05);
-}
-
-.signal-card strong {
-  display: block;
-  font-size: 17px;
-  letter-spacing: -0.03em;
-}
-
-.signal-card span {
-  display: block;
-  margin-top: 8px;
-  color: var(--muted);
-  line-height: 1.55;
-}
-
-.card-kicker,
-.step-number {
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.panel h3,
-.feature-card h3,
-.step-card h3,
-.trust-card h3,
-.mockup-card h3,
-.cta-panel h2 {
-  margin: 12px 0 12px;
-  font-size: 26px;
-  letter-spacing: -0.04em;
-}
-
-.panel p,
-.feature-card p,
-.step-card p,
-.trust-card p,
-.mockup-card p,
-.cta-panel p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.7;
-}
-
-.icon-orb {
-  width: 52px;
-  height: 52px;
-  border-radius: 18px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, rgba(151,250,244,0.16), rgba(47,128,237,0.22));
-  border: 1px solid rgba(255,255,255,0.08);
-  color: var(--text);
-  font-size: 24px;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
-}
-
-.step-card {
-  min-height: 100%;
-}
-
-.step-number {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 86px;
-  min-height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: rgba(53, 198, 192, 0.1);
-  border: 1px solid rgba(53, 198, 192, 0.16);
-}
-
-.mockups-grid {
-  display: grid;
-  gap: 18px;
-}
-
-.phone-frame {
-  padding: 14px;
-  border-radius: 32px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
-  border: 1px solid rgba(255,255,255,0.1);
-}
-
-.phone-screen {
-  position: relative;
-  min-height: 320px;
-  padding: 18px;
-  border-radius: 24px;
-  background:
-    radial-gradient(circle at top, rgba(53,198,192,0.16), transparent 34%),
-    rgba(5, 13, 25, 0.88);
-  border: 1px solid rgba(255,255,255,0.06);
-}
-
-.screen-notch {
-  width: 38%;
-  height: 22px;
-  margin: 0 auto 18px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.06);
-}
-
-.screen-block {
-  border-radius: 18px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.06);
-}
-
-.screen-balance {
-  padding: 18px;
-  margin-bottom: 14px;
-}
-
-.screen-balance strong {
-  display: block;
-  margin-top: 8px;
-  font-size: 34px;
-  letter-spacing: -0.05em;
-}
-
-.screen-cards {
-  display: grid;
-  gap: 12px;
-}
-
-.screen-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px;
-}
-
-.screen-row strong {
-  display: block;
-  font-size: 15px;
-}
-
-.screen-row span {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.screen-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  background: var(--accent);
-}
-
-.security-badges {
+.hero-proof {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
+  gap: 10px 28px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--mist);
+  font-size: 15px;
+}
+.hero-proof li { display: inline-flex; align-items: center; gap: 8px; }
+.hero-proof svg { color: var(--teal); flex: none; }
+
+/* Forecast card */
+.forecast {
+  position: relative;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(22, 42, 82, 0.9), rgba(15, 31, 63, 0.92));
+  border: 1px solid var(--line-dark);
+  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-.security-badge {
-  padding: 10px 14px;
-  border-radius: 999px;
-  color: var(--muted-strong);
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.07);
+.forecast-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.forecast-kicker { font-size: 14px; color: var(--mist); font-weight: 500; }
+
+.forecast-value {
+  margin-top: 6px;
+  font-size: clamp(36px, 5vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.forecast-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal-light);
+}
+
+.range-switch {
+  display: none;
+  padding: 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
   font-size: 13px;
+  font-weight: 600;
 }
+.range-switch span { padding: 6px 10px; border-radius: 7px; color: var(--mist); }
+.range-switch .is-on { background: rgba(255, 255, 255, 0.12); color: var(--white); }
 
-.cta-panel {
-  border-radius: var(--radius-xl);
-  background:
-    radial-gradient(circle at top right, rgba(47, 128, 237, 0.18), transparent 28%),
-    radial-gradient(circle at top left, rgba(53, 198, 192, 0.18), transparent 30%),
-    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
-    var(--panel);
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-soft), var(--shadow-glow);
+.chart-wrap { margin: 22px -8px 0; }
+.chart-wrap svg { width: 100%; height: auto; overflow: visible; }
+
+.chart-axis {
+  position: relative;
+  height: 18px;
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--mist);
 }
+.chart-axis span { position: absolute; top: 0; transform: translateX(-50%); }
+.chart-axis span:nth-child(1) { left: 53.3%; }
+.chart-axis span:nth-child(2) { left: 76.7%; }
+.chart-axis span:nth-child(3) { left: auto; right: 0; transform: none; }
 
-.cta-panel h2 {
-  font-size: clamp(34px, 8vw, 58px);
+.line-past { stroke-dasharray: 520; stroke-dashoffset: 520; animation: draw 1.1s ease-out 0.2s forwards; }
+.line-future { opacity: 0; animation: fade 0.8s ease-out 1.2s forwards; }
+.band { opacity: 0; animation: fade 0.8s ease-out 1.2s forwards; }
+.today-marker { opacity: 0; animation: fade 0.5s ease-out 1s forwards; }
+.chart-note { opacity: 0; animation: fade 0.6s ease-out 1.8s forwards; }
+
+.upcoming {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-dark);
 }
+.upcoming li {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+.upcoming li:last-child { border-bottom: 0; padding-bottom: 0; }
+.upcoming .ico {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--teal-light);
+}
+.upcoming strong { display: block; font-size: 15px; font-weight: 600; }
+.upcoming small { display: block; font-size: 13px; color: var(--mist); }
+.upcoming .amt { font-size: 15px; font-weight: 600; }
+.amt.out { color: var(--white); }
+.amt.in { color: var(--teal-light); }
 
-.signup-form {
+/* ---------- Generic sections ---------- */
+.section { padding: 88px 0; }
+.section-white { background: var(--white); }
+.section-head { max-width: 760px; margin-bottom: 56px; }
+.section-head .lead { margin-top: 20px; }
+
+/* Problem */
+.problem-grid { display: grid; gap: 48px; }
+
+.questions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.questions li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.questions li span { font-size: 15px; font-weight: 500; color: var(--slate); white-space: nowrap; }
+
+.shifts {
+  display: grid;
+  gap: 32px;
+  margin-top: 72px;
+}
+.shift h3 { margin-bottom: 10px; }
+.shift p { margin: 0; color: var(--slate); }
+.shift .bar {
+  height: 4px;
+  width: 48px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  background: var(--line);
+}
+.shift:last-child .bar { background: var(--brand-gradient); width: 72px; }
+.shift:last-child h3 { color: var(--blue-deep); }
+
+/* Modules */
+.modules { display: grid; gap: 20px; }
+
+.module {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.module-visual {
+  height: 150px;
+  margin-bottom: 28px;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--white);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.module h3 { margin-bottom: 10px; }
+.module p { margin: 0; color: var(--slate); }
+.module .tag { font-size: 14px; font-weight: 600; color: var(--blue); margin-bottom: 8px; }
+
+.mv-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--slate); font-weight: 500; }
+.mv-label b { color: var(--navy); font-weight: 700; }
+
+.stack {
+  display: flex;
+  height: 14px;
+  margin: 14px 0 14px;
+  border-radius: 7px;
+  overflow: hidden;
+  gap: 2px;
+}
+.stack i { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--slate); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend span::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+
+.goal-track {
+  height: 10px;
+  margin: 14px 0 10px;
+  border-radius: 5px;
+  background: #E7ECF4;
+  overflow: hidden;
+}
+.goal-track i { display: block; height: 100%; width: 68%; border-radius: 5px; background: var(--brand-gradient); }
+
+/* Steps */
+.steps {
+  counter-reset: step;
+  display: grid;
+  gap: 36px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  position: relative;
+}
+.step { position: relative; padding-left: 64px; }
+.step::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--blue-deep);
+  font-weight: 700;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.step:last-child::before { background: var(--ink); border-color: var(--ink); color: var(--teal-light); }
+.step h3 { margin: 8px 0 8px; font-size: 19px; }
+.step p { margin: 0; color: var(--slate); font-size: 16px; }
+
+/* Preview */
+.preview-grid { display: grid; gap: 56px; align-items: center; }
+
+.phone {
+  width: min(100%, 340px);
+  margin: 0 auto;
+  padding: 12px;
+  border-radius: 46px;
+  background: #0b1530;
+  box-shadow: 0 50px 90px -40px rgba(10, 22, 48, 0.55), inset 0 0 0 1.5px #24365c;
+}
+.phone-screen {
+  border-radius: 36px;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--navy);
+  padding: 18px 16px 22px;
+}
+.phone-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 8px 14px;
+}
+.phone-island { width: 84px; height: 24px; border-radius: 14px; background: #0b1530; }
+.phone-greet { padding: 0 6px; font-size: 14px; color: var(--slate); }
+.phone-hero {
+  margin: 12px 0 14px;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--white);
+}
+.phone-hero small { font-size: 12px; color: var(--mist); }
+.phone-hero strong { display: block; margin: 4px 0 2px; font-size: 32px; font-weight: 700; letter-spacing: -0.04em; }
+.phone-hero span { font-size: 12px; color: var(--teal-light); font-weight: 600; }
+.phone-hero svg { margin-top: 12px; width: 100%; height: 44px; }
+
+.phone-list { display: grid; gap: 8px; }
+.phone-row {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+.phone-row .dot {
+  width: 32px; height: 32px; border-radius: 9px;
+  display: grid; place-items: center;
+  font-size: 13px; font-weight: 700;
+}
+.phone-row strong { display: block; font-size: 13px; font-weight: 600; }
+.phone-row small { display: block; font-size: 11px; color: var(--slate); }
+.chip {
+  font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; white-space: nowrap;
+}
+.chip-amber { background: #FDF0DC; color: #8A5A0E; }
+.chip-teal { background: #DDF3F2; color: #116B69; }
+.chip-blue { background: #E1ECFA; color: #1D4F98; }
+
+.callouts { margin: 40px 0 0; padding: 0; list-style: none; display: grid; gap: 28px; }
+.callouts li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; }
+.callouts .ico {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: var(--white); border: 1px solid var(--line); color: var(--blue);
+}
+.callouts h3 { font-size: 18px; margin: 2px 0 4px; }
+.callouts p { margin: 0; color: var(--slate); font-size: 16px; }
+
+/* Features */
+.features {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.feature {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 18px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+.feature .ico { color: var(--blue); padding-top: 2px; }
+.feature h3 { font-size: 19px; margin-bottom: 6px; }
+.feature p { margin: 0; color: var(--slate); font-size: 16px; }
+
+/* Roadmap */
+.roadmap {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: grid;
   gap: 12px;
-  margin-top: 24px;
 }
+.roadmap li {
+  position: relative;
+  padding: 24px 24px 24px 52px;
+  border-radius: var(--radius);
+  background: var(--white);
+  border: 1px dashed #C5D1E3;
+}
+.roadmap li::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: 30px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--blue);
+  background: var(--white);
+}
+.roadmap strong { display: block; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.roadmap span { display: block; margin-top: 4px; color: var(--slate); font-size: 16px; }
+.roadmap .roadmap-more { background: var(--ink); border: 1px solid var(--ink); color: var(--white); }
+.roadmap .roadmap-more::before { border-color: var(--teal-light); background: var(--teal-light); }
+.roadmap .roadmap-more span { color: var(--mist); }
 
+/* Security */
+.security {
+  background:
+    radial-gradient(800px 400px at 0% 0%, rgba(47, 127, 216, 0.22), transparent 60%),
+    var(--ink);
+  color: var(--white);
+}
+.security-grid { display: grid; gap: 48px; }
+.promises { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line-dark); }
+.promises li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+.promises svg { color: var(--teal-light); margin-top: 3px; }
+.promises strong { display: block; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.promises span { display: block; margin-top: 4px; color: var(--mist); font-size: 16px; }
+
+/* CTA */
+.cta { background: var(--ink); padding: 0 0 96px; }
+.cta-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 24px;
+  border-radius: 28px;
+  background: var(--brand-gradient);
+  color: var(--ink);
+}
+.cta-panel::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  bottom: -90px;
+  width: 360px;
+  height: 220px;
+  background: url("favicon.svg") no-repeat center / contain;
+  opacity: 0.14;
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+}
+.cta-panel .h2 { max-width: 14em; }
+.cta-panel p.lead { color: rgba(10, 22, 48, 0.78); margin-top: 16px; }
+
+.signup-form {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 12px;
+  margin-top: 32px;
+  max-width: 820px;
+}
 .field {
   width: 100%;
-  min-height: 56px;
+  min-height: 54px;
   padding: 0 18px;
-  border-radius: 18px;
-  border: 1px solid rgba(255,255,255,0.08);
-  background: rgba(255,255,255,0.04);
-  color: var(--text);
+  border-radius: 12px;
+  border: 1px solid rgba(10, 22, 48, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--navy);
+  font-size: 16px;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
+.field::placeholder { color: #6b7a93; }
+.field:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(10, 22, 48, 0.18); }
 
-.field::placeholder {
-  color: #89a0b9;
-}
+.cta-panel .button-primary { background: var(--ink); color: var(--white); }
+.cta-panel .button-primary:hover { background: var(--ink-3); }
 
-.field:focus {
-  border-color: rgba(53, 198, 192, 0.45);
-  box-shadow: 0 0 0 4px rgba(53, 198, 192, 0.12);
-  background: rgba(255,255,255,0.05);
-}
+.form-note, .form-status { font-size: 14px; line-height: 1.5; color: rgba(10, 22, 48, 0.72); }
+.form-status { min-height: 21px; font-weight: 600; }
+.form-status.is-error { color: #7a1010; }
+.form-status.is-success { color: var(--ink); }
 
-.form-note,
-.form-status {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.form-status {
-  min-height: 22px;
-}
-
-.form-status.is-error {
-  color: #ffb4b4;
-}
-
-.form-status.is-success {
-  color: #9ff3cf;
-}
-
-.button[disabled] {
-  opacity: 0.7;
-  cursor: wait;
-  transform: none;
-}
-
+/* Footer */
 .footer {
-  padding: 32px 0 56px;
+  background: var(--ink);
+  color: var(--mist);
+  padding: 56px 0 40px;
+  border-top: 1px solid var(--line-dark);
 }
-
-.footer-card {
-  padding: 26px;
-}
-
-.footer-grid {
-  align-items: start;
-}
-
-.footer-links,
-.footer-mails {
-  display: grid;
-  gap: 10px;
-}
-
-.footer-label {
-  margin-bottom: 10px;
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.footer a {
-  color: var(--muted-strong);
-  text-decoration: none;
-}
-
-.footer a:hover,
-.footer a:focus-visible {
-  color: var(--text);
-}
-
+.footer-grid { display: grid; gap: 36px; }
+.footer-logo { height: 34px; width: auto; }
+.footer-about { margin: 16px 0 0; max-width: 360px; font-size: 15px; }
+.footer-title { margin-bottom: 12px; font-size: 14px; font-weight: 600; color: var(--white); }
+.footer-links { display: grid; gap: 8px; font-size: 15px; }
+.footer a { text-decoration: none; }
+.footer a:hover { color: var(--white); }
 .copyright {
-  margin-top: 18px;
-  color: #6f86a3;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-dark);
   font-size: 14px;
+  color: #7f8fab;
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fade { to { opacity: 1; } }
+
+/* ---------- Breakpoints ---------- */
+@media (min-width: 640px) {
+  :root { --gutter: 24px; }
+  .modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .roadmap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .signup-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: start; }
+  .form-note, .form-status { grid-column: 1 / -1; }
+  .cta-panel { padding: 56px 48px; }
+  .forecast { padding: 28px; }
+  .range-switch { display: inline-flex; }
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(53, 198, 192, 0.45); }
-  70% { box-shadow: 0 0 0 16px rgba(53, 198, 192, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(53, 198, 192, 0); }
-}
-
-@keyframes rise {
-  from {
-    transform: scaleY(0.4);
-    transform-origin: bottom;
-    opacity: 0.35;
+@media (min-width: 900px) {
+  .nav { display: inline-flex; }
+  .topbar-cta { display: none; }
+  .hero { padding: 88px 0 112px; }
+  .hero-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 64px; }
+  .section { padding: 120px 0; }
+  .problem-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: start; }
+  .shifts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+  .modules { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .steps::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    right: 22px;
+    height: 1px;
+    background: var(--line);
   }
-
-  to {
-    transform: scaleY(1);
-    transform-origin: bottom;
-    opacity: 1;
-  }
-}
-
-@media (min-width: 768px) {
-  .container {
-    width: min(calc(100% - 48px), var(--container));
-  }
-
-  .nav {
-    display: inline-flex;
-  }
-
-  .hero {
-    padding: 58px 0 54px;
-  }
-
-  .hero-actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .hero-grid,
-  .problem-grid,
-  .mockups-grid,
-  .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .solution-grid,
-  .feature-grid,
-  .trust-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .steps-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .signup-form {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
-    align-items: start;
-  }
-
-  .signup-form .button {
-    min-width: 208px;
-  }
-
-  .form-note,
-  .form-status {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1.05fr) minmax(460px, 0.95fr);
-    gap: 40px;
-  }
-
-  .section {
-    padding: 52px 0;
-  }
-
-  .problem-grid {
-    grid-template-columns: 1.15fr 0.85fr;
-  }
-
-  .solution-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .steps-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .feature-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .trust-grid {
-    grid-template-columns: 0.9fr 1.1fr;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1.2fr 0.7fr 0.9fr;
-  }
-
-  .mockups-grid {
-    grid-template-columns: 0.95fr 1.05fr;
-    align-items: stretch;
-  }
+  .step { padding-left: 0; padding-top: 68px; }
+  .step::before { z-index: 1; }
+  .preview-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 96px; }
+  .features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .roadmap { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .security-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 96px; align-items: start; }
+  .footer-grid { grid-template-columns: 1.4fr 0.6fr 0.8fr; }
+  .cta-panel { padding: 72px 64px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
+  html { scroll-behavior: auto; }
+  .line-past { stroke-dashoffset: 0; animation: none; }
+  .line-future, .band, .today-marker, .chart-note { opacity: 1; animation: none; }
 }
 </style>
 <script type="application/ld+json">
@@ -972,500 +777,452 @@ input {
 </script>
 </head>
 <body>
-<div class="site-shell">
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="#top" aria-label="Walvio home">
-        <div class="logo-mark">W</div>
-        <div class="brand-copy">
-          <strong>Walvio</strong>
-          <span>Your vision for wealth.</span>
-        </div>
-      </a>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#top" aria-label="Walvio home">
+      <img class="brand-logo" src="assets/brand/walvio-logo-white.svg" width="146" height="30" alt="Walvio" />
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#solution">Product</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#roadmap">What's next</a>
+      <a href="#security">Security</a>
+      <a href="#early-access" class="button button-primary">Join early access</a>
+    </nav>
+    <a href="#early-access" class="button button-primary topbar-cta">Join</a>
+  </div>
+</header>
 
-      <nav class="nav" aria-label="Primary navigation">
-        <a href="#solution">Solution</a>
-        <a href="#features">Features</a>
-        <a href="#security">Security</a>
-        <a href="#early-access" class="nav-cta">Join Early Access</a>
-      </nav>
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1 class="display">Know where your money <span class="grad">will be.</span></h1>
+        <p class="lead">
+          Your income is irregular. Your bills are not. Walvio plans your month ahead and
+          warns you about a cash gap before it happens, so you always know if there will be
+          enough on every date.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#early-access">Join early access</a>
+          <a class="button button-ghost" href="#how-it-works">See how it works</a>
+        </div>
+        <ul class="hero-proof">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            Built for freelancers and the self-employed
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            Your data is never sold
+          </li>
+        </ul>
+      </div>
+
+      <div class="forecast" role="img" aria-label="Example Walvio month view: $4,380 expected at month end, a cash gap warning on December 14, and upcoming rent, client payment and taxes.">
+        <div class="forecast-head">
+          <div>
+            <div class="forecast-kicker">Expected at month end</div>
+            <div class="forecast-value num">$4,380</div>
+            <div class="forecast-delta num">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              Plan is holding
+            </div>
+          </div>
+          <div class="range-switch" aria-hidden="true">
+            <span>Week</span><span class="is-on">Month</span>
+          </div>
+        </div>
+
+        <div class="chart-wrap" aria-hidden="true">
+          <svg viewBox="0 0 560 200" fill="none">
+            <defs>
+              <linearGradient id="pastStroke" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#4FADEB" />
+                <stop offset="1" stop-color="#2F7FD8" />
+              </linearGradient>
+              <linearGradient id="futureStroke" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#2F7FD8" />
+                <stop offset="1" stop-color="#7DD6E8" />
+              </linearGradient>
+              <linearGradient id="bandFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7DD6E8" stop-opacity="0.22" />
+                <stop offset="1" stop-color="#3DB5B2" stop-opacity="0.04" />
+              </linearGradient>
+            </defs>
+            <g stroke="rgba(167,182,206,0.12)" stroke-width="1">
+              <line x1="0" y1="40" x2="560" y2="40" />
+              <line x1="0" y1="90" x2="560" y2="90" />
+              <line x1="0" y1="140" x2="560" y2="140" />
+              <line x1="0" y1="190" x2="560" y2="190" />
+            </g>
+            <path class="band" d="M168 104 C200 112 220 146 250 136 C290 122 310 82 350 84 C390 86 410 106 440 92 C480 72 520 46 560 30 L560 92 C520 102 480 120 440 132 C410 140 390 124 350 124 C310 124 290 160 250 166 C220 170 200 130 168 108 Z" fill="url(#bandFill)" />
+            <path class="line-past" d="M0 132 C24 124 40 104 64 110 C92 118 104 154 130 146 C150 140 156 108 168 106" stroke="url(#pastStroke)" stroke-width="3" stroke-linecap="round" />
+            <path class="line-future" d="M168 106 C200 112 220 156 250 151 C290 144 310 104 350 104 C390 104 410 122 440 112 C480 98 520 74 560 60" stroke="url(#futureStroke)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8" />
+            <g class="today-marker">
+              <line x1="168" y1="14" x2="168" y2="190" stroke="rgba(255,255,255,0.28)" stroke-dasharray="3 4" />
+              <circle cx="168" cy="106" r="7" fill="#0F1F3F" stroke="#FFFFFF" stroke-width="2.5" />
+              <text x="168" y="8" fill="#A7B6CE" font-size="12" font-family="Geist, sans-serif" text-anchor="middle">Today</text>
+            </g>
+            <g class="chart-note">
+              <circle cx="250" cy="151" r="5" fill="#F2A541" />
+              <rect x="210" y="166" width="104" height="24" rx="6" fill="rgba(242,165,65,0.16)" />
+              <text x="262" y="182" fill="#F6C27A" font-size="12" font-weight="600" font-family="Geist, sans-serif" text-anchor="middle">Cash gap: Dec 14</text>
+              <circle cx="560" cy="60" r="6" fill="#7DD6E8" />
+            </g>
+          </svg>
+          <div class="chart-axis num"><span>Dec 17</span><span>Dec 24</span><span>Dec 31</span></div>
+        </div>
+
+        <ul class="upcoming">
+          <li>
+            <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg></span>
+            <div><strong>Rent</strong><small>Due in 4 days</small></div>
+            <span class="amt out num">−$1,850</span>
+          </li>
+          <li>
+            <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg></span>
+            <div><strong>Client payment</strong><small>Expected in 9 days</small></div>
+            <span class="amt in num">+$3,200</span>
+          </li>
+          <li>
+            <span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2V2l-3 2-3-2-3 2-3-2-3 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
+            <div><strong>Taxes and contributions</strong><small>Due in 11 days</small></div>
+            <span class="amt out num">−$640</span>
+          </li>
+        </ul>
+      </div>
     </div>
-  </header>
+  </section>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="reveal">
-          <div class="eyebrow">Premium personal finance intelligence</div>
-          <h1>
-            <span class="gradient-text">Walvio</span><br />
-            Your vision for wealth.
-          </h1>
-          <p class="hero-lead">
-            Understand your money. Build your capital. Live with clarity.
-          </p>
-          <p>
-            Walvio helps you see where your money goes, predict future cash flow and make
-            better financial decisions with confidence. Built for people who want financial
-            calm without spreadsheets, guesswork, or hidden complexity.
-          </p>
-
-          <div class="hero-actions">
-            <a class="button button-primary" href="#early-access">Join Early Access</a>
-            <a class="button button-secondary" href="#how-it-works">See How It Works</a>
-          </div>
-
-          <div class="hero-meta">
-            <div class="stat-card">
-              <strong>Clarity first</strong>
-              <span>Turn fragmented transactions into a clear financial picture you can actually use.</span>
-            </div>
-            <div class="stat-card">
-              <strong>Forecast ahead</strong>
-              <span>See upcoming pressure before it becomes stress and plan your next move with confidence.</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-visual mockup-card reveal" aria-label="Walvio app preview">
-          <div class="dashboard">
-            <div class="dashboard-top">
-              <div class="dashboard-title">
-                <strong>Walvio Overview</strong>
-                <span>Snapshot of your next 90 days</span>
-              </div>
-              <div class="pulse" aria-hidden="true"></div>
-            </div>
-
-            <div class="dashboard-balance">
-              <span class="mini-label">Projected available cash</span>
-              <strong>$18,420</strong>
-              <span class="mini-label">+12.6% trend from last quarter</span>
-            </div>
-
-            <div class="chart" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-
-            <div class="dashboard-grid">
-              <div class="dashboard-row">
-                <div>
-                  <strong>Housing & essentials</strong>
-                  <span>Stable and fully covered</span>
-                </div>
-                <div class="dashboard-pill">On track</div>
-              </div>
-              <div class="dashboard-row">
-                <div>
-                  <strong>Spending leaks detected</strong>
-                  <span>Subscriptions and impulse purchases</span>
-                </div>
-                <div class="dashboard-pill">Save $240</div>
-              </div>
-              <div class="dashboard-row">
-                <div>
-                  <strong>Goal readiness</strong>
-                  <span>Vacation fund reaches target in 11 weeks</span>
-                </div>
-                <div class="dashboard-pill">Forecasted</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container problem-grid">
-        <div class="problem-panel panel reveal">
-          <div class="card-kicker">The problem</div>
-          <h3>Most people know their salary. Few know their cashflow.</h3>
-          <p>
-            People are not poor because they earn too little. They stay financially stuck
-            because they do not manage their money with enough clarity, consistency, and
-            foresight.
-          </p>
-
-          <div class="problem-list">
-            <div class="list-item">Where their money disappears</div>
-            <div class="list-item">How much they really spend</div>
-            <div class="list-item">Whether they can afford future plans</div>
-            <div class="list-item">How fast they are actually building wealth</div>
-          </div>
-        </div>
-
-        <div class="problem-emphasis reveal">
-          <div class="signal-card">
-            <strong>Income grows.</strong>
-            <span>But without a system, expenses quietly grow faster and planning stays reactive.</span>
-          </div>
-          <div class="signal-card">
-            <strong>Financial stress becomes normal.</strong>
-            <span>Uncertainty makes even healthy income feel fragile, especially when future obligations stay invisible.</span>
-          </div>
-          <div class="signal-card">
-            <strong>Walvio changes that.</strong>
-            <span>See the flow of money clearly, understand what is shaping it, and make calm decisions from real numbers.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="solution">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div class="eyebrow">The solution</div>
-          <h2>Financial clarity designed for real life.</h2>
-          <p>
-            Walvio turns raw transactions into insight, momentum, and a practical path
-            toward stronger wealth decisions.
-          </p>
-        </div>
-
-        <div class="solution-grid">
-          <article class="panel reveal">
-            <div class="icon-orb" aria-hidden="true">&#8599;</div>
-            <div class="card-kicker">Cashflow Forecast</div>
-            <h3>See your financial future before it arrives.</h3>
-            <p>
-              Know what your money will look like next week, next month and next quarter
-              so upcoming commitments never catch you off guard.
-            </p>
-          </article>
-
-          <article class="panel reveal">
-            <div class="icon-orb" aria-hidden="true">$</div>
-            <div class="card-kicker">Smart Spending Insights</div>
-            <h3>Spot the hidden leaks shaping your lifestyle.</h3>
-            <p>
-              Understand where your money goes, which habits deserve attention, and where
-              the easiest savings opportunities live.
-            </p>
-          </article>
-
-          <article class="panel reveal">
-            <div class="icon-orb" aria-hidden="true">&#9678;</div>
-            <div class="card-kicker">Financial Clarity</div>
-            <h3>Make decisions from evidence, not assumptions.</h3>
-            <p>
-              Plan your next move with real numbers in front of you, whether you are
-              adjusting spending, setting goals, or preparing for a major purchase.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="how-it-works">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div class="eyebrow">How Walvio works</div>
-          <h2>A simple system that compounds confidence.</h2>
-          <p>
-            Walvio is built to make financial understanding feel calm, modern, and fast to act on.
-          </p>
-        </div>
-
-        <div class="steps-grid">
-          <article class="step-card reveal">
-            <div class="step-number">Step 1</div>
-            <h3>Connect accounts and add transactions.</h3>
-            <p>
-              Bring your income, expenses, and recurring obligations into one organized view.
-            </p>
-          </article>
-
-          <article class="step-card reveal">
-            <div class="step-number">Step 2</div>
-            <h3>Walvio organizes and analyzes your finances.</h3>
-            <p>
-              Transactions become structured patterns, categories, and meaningful trends.
-            </p>
-          </article>
-
-          <article class="step-card reveal">
-            <div class="step-number">Step 3</div>
-            <h3>Receive forecasts, insights and recommendations.</h3>
-            <p>
-              Understand what is happening now and what is likely to happen next.
-            </p>
-          </article>
-
-          <article class="step-card reveal">
-            <div class="step-number">Step 4</div>
-            <h3>Build long-term wealth with confidence.</h3>
-            <p>
-              Use clarity to spend intentionally, plan ahead, and grow capital over time.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container mockups-grid">
-        <article class="mockup-card reveal">
-          <div class="card-kicker">Product preview</div>
-          <h3>Placeholder app mockups with a premium mobile feel.</h3>
-          <p>
-            The structure is ready for real screenshots later, while still giving visitors a
-            strong sense of the future product experience today.
-          </p>
-
-          <div class="phone-frame" style="margin-top: 22px;">
-            <div class="phone-screen">
-              <div class="screen-notch"></div>
-              <div class="screen-block screen-balance">
-                <span class="mini-label">This month</span>
-                <strong>$6,940</strong>
-                <span class="mini-label">Available to allocate with confidence</span>
-              </div>
-              <div class="screen-cards">
-                <div class="screen-block screen-row">
-                  <div>
-                    <strong>Forecast alert</strong>
-                    <span>Insurance renewal in 9 days</span>
-                  </div>
-                  <div class="screen-dot"></div>
-                </div>
-                <div class="screen-block screen-row">
-                  <div>
-                    <strong>Dining trend</strong>
-                    <span>12% above your usual range</span>
-                  </div>
-                  <div class="dashboard-pill">Review</div>
-                </div>
-                <div class="screen-block screen-row">
-                  <div>
-                    <strong>Goal progress</strong>
-                    <span>Emergency fund at 68%</span>
-                  </div>
-                  <div class="dashboard-pill">Healthy</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="mockup-card reveal">
-          <div class="card-kicker">Why it converts</div>
-          <h3>Every section leads back to one promise: clarity.</h3>
-          <p>
-            Visitors do not need another budgeting tool. They need proof that their money can
-            feel understandable, predictable, and easier to control.
-          </p>
-
-          <div class="trust-list" style="margin-top: 22px;">
-            <div class="list-item">High-contrast messaging with clear action hierarchy</div>
-            <div class="list-item">Trust signals integrated directly into the story</div>
-            <div class="list-item">Product visuals that hint at sophistication without overexplaining</div>
-            <div class="list-item">Fast path from problem recognition to early-access signup</div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div class="eyebrow">Features</div>
-          <h2>Built to help people manage money with precision.</h2>
-          <p>
-            Walvio combines practical tracking with forward-looking intelligence so better
-            habits become easier to sustain.
-          </p>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature-card reveal">
-            <div class="card-kicker">Cashflow Forecast</div>
-            <h3>Project the weeks and months ahead.</h3>
-            <p>Understand how upcoming income, bills, and recurring spending affect your real position over time.</p>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="card-kicker">Expense Tracking</div>
-            <h3>See every movement with context.</h3>
-            <p>Track daily spending in one place and understand how small patterns shape larger outcomes.</p>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="card-kicker">Smart Categories</div>
-            <h3>Bring structure to messy transactions.</h3>
-            <p>Automatically organize activity into categories that make trends easier to understand at a glance.</p>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="card-kicker">AI Insights</div>
-            <h3>Surface actions worth your attention.</h3>
-            <p>Receive observations and recommendations that help you improve behavior without drowning in data.</p>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="card-kicker">Accounts Overview</div>
-            <h3>Keep balances and flows aligned.</h3>
-            <p>See your financial world from a single overview instead of checking multiple apps and statements.</p>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="card-kicker">Financial Goals</div>
-            <h3>Build wealth deliberately.</h3>
-            <p>Set meaningful goals, monitor progress, and understand how today's choices affect tomorrow's freedom.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="security">
-      <div class="container trust-grid">
-        <article class="trust-card reveal">
-          <div class="card-kicker">Trust & security</div>
-          <h3>Privacy-first architecture for modern finance.</h3>
-          <p>
-            Trust is part of the product, not a footnote. Walvio is designed for people who
-            expect thoughtful security, responsible handling of data, and calm transparency.
-          </p>
-
-          <div class="security-badges">
-            <div class="security-badge">Privacy-first architecture</div>
-            <div class="security-badge">Your data is never sold</div>
-            <div class="security-badge">Secure authentication</div>
-            <div class="security-badge">Modern cloud infrastructure</div>
-            <div class="security-badge">Built for financial clarity</div>
-          </div>
-        </article>
-
-        <article class="trust-card reveal">
-          <div class="card-kicker">Designed for confidence</div>
-          <h3>Clear systems behind a calm experience.</h3>
-          <p>
-            From how data is handled to how information is presented, Walvio is built to reduce
-            friction and help users feel more in control of their financial life.
-          </p>
-
-          <div class="trust-list">
-            <div class="list-item">Sensitive workflows framed with clarity instead of jargon</div>
-            <div class="list-item">Focused interface patterns that prioritize signal over noise</div>
-            <div class="list-item">Future-ready structure for secure account connections and onboarding</div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="early-access">
-      <div class="container">
-        <div class="cta-panel reveal">
-          <div class="eyebrow">Early access</div>
-          <h2>Be among the first to experience Walvio.</h2>
-          <p>
-            Join the early access list to follow the launch, preview the product, and hear when
-            Walvio is ready for the first wave of users.
-          </p>
-
-          <form class="signup-form" id="early-access-form" novalidate>
-            <label class="sr-only" for="name">Full name</label>
-            <input
-              class="field"
-              id="name"
-              name="name"
-              type="text"
-              placeholder="Enter your name"
-              autocomplete="name"
-              required
-            />
-            <label class="sr-only" for="email">Email address</label>
-            <input
-              class="field"
-              id="email"
-              name="email"
-              type="email"
-              placeholder="Enter your email address"
-              autocomplete="email"
-              required
-            />
-            <button class="button button-primary" id="submit-button" type="submit">Join Early Access</button>
-            <div class="form-note">
-              Join the waitlist to get launch updates, early access news, and product announcements from Walvio.
-            </div>
-            <div class="form-status" id="form-status" aria-live="polite"></div>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
+  <!-- Problem -->
+  <section class="section section-white">
     <div class="container">
-      <div class="footer-card panel">
-        <div class="footer-grid">
-          <div>
-            <div class="brand-copy">
-              <strong style="font-size: 24px;">Walvio</strong>
-              <span style="font-size: 15px;">Your vision for wealth.</span>
-            </div>
-            <p style="margin: 16px 0 0; color: var(--muted); max-width: 360px; line-height: 1.7;">
-              Walvio is the marketing brand of CashFlow AI, helping people understand money,
-              plan cashflow, and build wealth with more clarity.
-            </p>
-          </div>
+      <div class="problem-grid">
+        <div>
+          <span class="section-label">The problem</span>
+          <h2 class="h2">Most people know their income. Few know their cashflow.</h2>
+          <p class="lead" style="margin-top: 20px;">
+            When clients pay on their own schedule, a good month on paper can still run dry
+            on the 14th. Budgeting apps tell you what went wrong after the fact. You need to
+            know before.
+          </p>
+        </div>
+        <ul class="questions">
+          <li>Will I have enough on the 15th? <span>Cash gaps</span></li>
+          <li>Which payment is at risk this month? <span>Plan</span></li>
+          <li>How much can I safely spend today? <span>Today</span></li>
+          <li>Is this month under control? <span>Health</span></li>
+        </ul>
+      </div>
 
-          <div>
-            <div class="footer-label">Legal</div>
-            <div class="footer-links">
-              <a href="privacy-policy.html">Privacy Policy</a>
-              <a href="terms-of-use.html">Terms of Use</a>
-            </div>
-          </div>
+      <div class="shifts">
+        <div class="shift">
+          <div class="bar"></div>
+          <h3 class="h3">Income arrives unevenly.</h3>
+          <p>Client payments shift by days or weeks, while rent, taxes and subscriptions don't wait.</p>
+        </div>
+        <div class="shift">
+          <div class="bar"></div>
+          <h3 class="h3">Gaps show up too late.</h3>
+          <p>Looking back at spending won't tell you that next Tuesday's payment isn't covered.</p>
+        </div>
+        <div class="shift">
+          <div class="bar"></div>
+          <h3 class="h3">Walvio looks forward.</h3>
+          <p>Plan the month first, then see early whether that plan is holding.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <div>
-            <div class="footer-label">Contact</div>
-            <div class="footer-mails">
-              <a href="mailto:hello@walvio.app">hello@walvio.app</a>
-              <a href="mailto:support@walvio.app">support@walvio.app</a>
-              <a href="mailto:privacy@walvio.app">privacy@walvio.app</a>
+  <!-- Solution -->
+  <section class="section" id="solution">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label">The product</span>
+        <h2 class="h2">Plan forward. Don't just account backward.</h2>
+        <p class="lead">Your month's plan comes first. Every payment you make is checked against it, and Walvio tells you early when something won't add up.</p>
+      </div>
+
+      <div class="modules">
+        <article class="module">
+          <div class="module-visual" aria-hidden="true">
+            <div class="mv-label"><span>December plan</span><b class="num">72% done</b></div>
+            <div class="goal-track"><i style="width: 72%;"></i></div>
+            <div class="mv-label num"><span>Income, bills, budgets</span><span>$5,140 of $7,100</span></div>
+          </div>
+          <div class="tag">Monthly plan</div>
+          <h3 class="h3">Build the month before you live it.</h3>
+          <p>Expected income, mandatory payments and everyday budgets in one plan, so every transaction has a place.</p>
+        </article>
+
+        <article class="module">
+          <div class="module-visual" aria-hidden="true">
+            <div class="mv-label"><span>Next 3 weeks</span><b class="num" style="color:#B26B0A;">1 gap</b></div>
+            <svg viewBox="0 0 240 70" fill="none" style="margin-top: 12px; width: 100%; height: 70px;">
+              <line x1="0" y1="52" x2="240" y2="52" stroke="#F2A541" stroke-width="1" stroke-dasharray="3 4" />
+              <path d="M0 30 C30 26 50 44 80 58 C100 66 120 50 150 34 C180 22 200 26 240 14 L240 70 L0 70 Z" fill="#E1ECFA" />
+              <path d="M0 30 C30 26 50 44 80 58 C100 66 120 50 150 34 C180 22 200 26 240 14" stroke="#2F7FD8" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="88" cy="60" r="4.5" fill="#F2A541" />
+            </svg>
+          </div>
+          <div class="tag">Cash gap alerts</div>
+          <h3 class="h3">See the shortfall before it happens.</h3>
+          <p>Walvio spots the dates when planned payments won't be covered and shows exactly how much is missing.</p>
+        </article>
+
+        <article class="module">
+          <div class="module-visual" aria-hidden="true">
+            <div class="mv-label"><span>This month</span><b class="num" style="color:#116B69;">Under control</b></div>
+            <div class="stack" style="height: 10px;">
+              <i style="width: 46%; background: #3DB5B2;"></i>
+              <i style="width: 30%; background: #7DD6E8;"></i>
+              <i style="width: 24%; background: #E7ECF4;"></i>
+            </div>
+            <div class="mv-label"><span>Next step</span><span style="color:#1D4F98; font-weight:600;">Weekly check-in, 2 min</span></div>
+          </div>
+          <div class="tag">Today</div>
+          <h3 class="h3">One glance, one next step.</h3>
+          <p>Open the app and know in seconds whether the month is on track, and the one thing worth doing next.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section section-white" id="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label">How it works</span>
+        <h2 class="h2">A few minutes a week keeps the month on track.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <h3 class="h3">Build your first plan</h3>
+          <p>A short guided setup turns your income and regular payments into a plan for the month.</p>
+        </li>
+        <li class="step">
+          <h3 class="h3">Log money in seconds</h3>
+          <p>Say it, type it or import a bank statement. Walvio sorts it into your plan.</p>
+        </li>
+        <li class="step">
+          <h3 class="h3">Get warned early</h3>
+          <p>Cash gaps and overdue payments surface days ahead, while there's still time to act.</p>
+        </li>
+        <li class="step">
+          <h3 class="h3">Close the month</h3>
+          <p>Compare plan with reality, carry what matters forward and start the next month clean.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Preview -->
+  <section class="section">
+    <div class="container preview-grid">
+      <div class="phone" role="img" aria-label="Walvio Today screen showing $1,940 available, a weekly check-in task, a cash gap warning and an overdue bill.">
+        <div class="phone-screen">
+          <div class="phone-status num"><span>9:41</span><span class="phone-island"></span><span>100%</span></div>
+          <div class="phone-greet">Today</div>
+          <div class="phone-hero">
+            <small>Available</small>
+            <strong class="num">$1,940</strong>
+            <span class="num">Month under control</span>
+            <svg viewBox="0 0 280 44" fill="none" aria-hidden="true">
+              <path d="M0 34 C30 30 50 38 80 30 C110 22 130 28 160 20 C190 12 220 18 250 10 L280 6" stroke="#7DD6E8" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="phone-list">
+            <div class="phone-row">
+              <span class="dot" style="background:#DDF3F2;color:#116B69;">✓</span>
+              <div><strong>Weekly check-in</strong><small>About 2 minutes</small></div>
+              <span class="chip chip-teal">Start</span>
+            </div>
+            <div class="phone-row">
+              <span class="dot" style="background:#FDF0DC;color:#8A5A0E;">!</span>
+              <div><strong>Cash gap on Dec 14</strong><small>$320 missing</small></div>
+              <span class="chip chip-amber">Cover</span>
+            </div>
+            <div class="phone-row">
+              <span class="dot" style="background:#E1ECFA;color:#1D4F98;">⏱</span>
+              <div><strong>Internet bill</strong><small>Overdue by 2 days</small></div>
+              <span class="chip chip-blue">Pay</span>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="copyright">&copy; 2026 Walvio. All rights reserved.</div>
+      <div>
+        <span class="section-label">In the app</span>
+        <h2 class="h2">Your whole month in one glance.</h2>
+        <p class="lead" style="margin-top: 20px;">Open Walvio and see what's available, what's coming up and what needs your attention now.</p>
+        <ul class="callouts">
+          <li>
+            <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+            <div><h3 class="h3">Warnings before bills land</h3><p>Cash gaps and overdue payments rise to the top, with the exact amount involved.</p></div>
+          </li>
+          <li>
+            <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+            <div><h3 class="h3">A weekly check-in</h3><p>A short ritual keeps your plan true to reality, without long sessions.</p></div>
+          </li>
+          <li>
+            <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+            <div><h3 class="h3">Month closing, plan versus fact</h3><p>See how the month really went and start the next one with a clear plan.</p></div>
+          </li>
+        </ul>
       </div>
     </div>
-  </footer>
-</div>
+  </section>
+
+  <!-- Features -->
+  <section class="section section-white" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label">At launch</span>
+        <h2 class="h2">Built for how freelancers actually get paid.</h2>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></span>
+          <div><h3 class="h3">Voice entry</h3><p>Say what you paid and AI turns it into a transaction, right after the purchase.</p></div>
+        </article>
+        <article class="feature">
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg></span>
+          <div><h3 class="h3">Statement import</h3><p>Upload a bank statement and AI reads it for you. No retyping a month of payments.</p></div>
+        </article>
+        <article class="feature">
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.4 18.1M7 6h1v4M16.7 13.9l.7.7-2.8 2.8"/></svg></span>
+          <div><h3 class="h3">Multiple currencies</h3><p>Every account keeps its own currency, and totals add up in the currency you choose.</p></div>
+        </article>
+        <article class="feature">
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>
+          <div><h3 class="h3">All your accounts</h3><p>Cards, cash and credit accounts side by side, so the full picture is always in one place.</p></div>
+        </article>
+        <article class="feature">
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3"/><path d="M3 12h18"/></svg></span>
+          <div><h3 class="h3">Personal and business money</h3><p>Keep projects and work expenses apart from household spending, in the same app.</p></div>
+        </article>
+        <article class="feature">
+          <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+          <div><h3 class="h3">Your language</h3><p>Available in English, Ukrainian, Polish and Italian from day one.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap -->
+  <section class="section" id="roadmap">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label">What's next</span>
+        <h2 class="h2">Launch is only the beginning.</h2>
+        <p class="lead">Here's a glimpse of where Walvio is heading. Early access members hear about each step first.</p>
+      </div>
+      <ul class="roadmap">
+        <li><strong>Bank connections</strong><span>Transactions flow in from your bank automatically.</span></li>
+        <li><strong>Smart reminders</strong><span>A nudge at the right moment, before a payment is due.</span></li>
+        <li><strong>Walvio Gold</strong><span>Deeper insights for people who want more from their money.</span></li>
+        <li><strong>Investments and assets</strong><span>Your savings and investments alongside your cashflow.</span></li>
+        <li><strong>Money with people</strong><span>Keep track of what you owe and what's owed to you.</span></li>
+        <li class="roadmap-more"><strong>And a few things we're keeping quiet</strong><span>Join early access to be the first to see them.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Security -->
+  <section class="section security" id="security">
+    <div class="container security-grid">
+      <div class="on-dark">
+        <span class="section-label">Trust and security</span>
+        <h2 class="h2">Your money data stays yours.</h2>
+        <p class="lead" style="margin-top: 20px;">
+          Trust is part of the product, not a footnote. Walvio is built for people who expect
+          careful security, responsible data handling and plain-language transparency.
+        </p>
+      </div>
+      <ul class="promises">
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div><strong>Privacy-first architecture</strong><span>We collect only what's needed to give you insight.</span></div>
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></svg>
+          <div><strong>Your data is never sold</strong><span>No advertisers, no data brokers. Ever.</span></div>
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <div><strong>Secure sign-in</strong><span>Sign in with Apple or Google. Encrypted connections protect your account.</span></div>
+        </li>
+        <li>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 13 3.5 3.5 0 0 0 6 19z"/></svg>
+          <div><strong>Modern cloud infrastructure</strong><span>Hosted on established cloud providers with industry-standard safeguards.</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="early-access">
+    <div class="container">
+      <div class="cta-panel">
+        <h2 class="h2">Be among the first to see your money clearly.</h2>
+        <p class="lead">Join the early access list to preview the product and hear as soon as Walvio opens to the first wave of users.</p>
+
+        <form class="signup-form" id="early-access-form" novalidate>
+          <label class="sr-only" for="name">Full name</label>
+          <input class="field" id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+          <label class="sr-only" for="email">Email address</label>
+          <input class="field" id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          <button class="button button-primary" id="submit-button" type="submit">Join early access</button>
+          <div class="form-note">Launch updates and early access news only. Unsubscribe anytime.</div>
+          <div class="form-status" id="form-status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img class="footer-logo" src="assets/brand/walvio-logo-white.svg" width="166" height="34" alt="Walvio" />
+        <p class="footer-about">
+          Your vision for wealth. Walvio is the marketing brand of CashFlow AI, helping people
+          understand money, plan cashflow and build wealth with more clarity.
+        </p>
+      </div>
+      <div>
+        <div class="footer-title">Legal</div>
+        <div class="footer-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-of-use.html">Terms of Use</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Contact</div>
+        <div class="footer-links">
+          <a href="mailto:hello@walvio.app">hello@walvio.app</a>
+          <a href="mailto:support@walvio.app">support@walvio.app</a>
+          <a href="mailto:privacy@walvio.app">privacy@walvio.app</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">&copy; 2026 Walvio. All rights reserved.</div>
+  </div>
+</footer>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   var webhookUrl = "https://n8n-app.ashyisland-98f4fbfc.northeurope.azurecontainerapps.io/webhook/walvio-waitlist";
-  var revealElements = document.querySelectorAll(".reveal");
   var form = document.getElementById("early-access-form");
   var nameInput = document.getElementById("name");
   var emailInput = document.getElementById("email");
   var submitButton = document.getElementById("submit-button");
   var status = document.getElementById("form-status");
-
-  if ("IntersectionObserver" in window) {
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.16 });
-
-    revealElements.forEach(function (element) {
-      observer.observe(element);
-    });
-  } else {
-    revealElements.forEach(function (element) {
-      element.classList.add("is-visible");
-    });
-  }
+  var buttonLabel = submitButton ? submitButton.textContent : "";
 
   if (form) {
     form.addEventListener("submit", async function (event) {
@@ -1474,21 +1231,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
       if (!nameInput.value.trim()) {
         status.classList.add("is-error");
-        status.textContent = "Please enter your name to join early access.";
+        status.textContent = "Enter your name to join early access.";
         nameInput.focus();
         return;
       }
 
       if (!emailInput.value || !emailInput.checkValidity()) {
         status.classList.add("is-error");
-        status.textContent = "Please enter a valid email address to join early access.";
+        status.textContent = "Enter a valid email address, like you@example.com.";
         emailInput.focus();
         return;
       }
 
       submitButton.disabled = true;
-      submitButton.textContent = "Submitting...";
-      status.textContent = "Sending your request...";
+      submitButton.textContent = "Joining…";
+      status.textContent = "";
 
       try {
         var response = await fetch(webhookUrl, {
@@ -1516,14 +1273,14 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         status.classList.add("is-success");
-        status.textContent = result.message || "Thanks. You're on the Walvio early access list.";
+        status.textContent = result.message || "You're on the list. We'll email you when early access opens.";
         form.reset();
       } catch (error) {
         status.classList.add("is-error");
-        status.textContent = "Something went wrong while sending your request. Please try again in a moment.";
+        status.textContent = "We couldn't add you right now. Check your connection and try again.";
       } finally {
         submitButton.disabled = false;
-        submitButton.textContent = "Join Early Access";
+        submitButton.textContent = buttonLabel;
       }
     });
   }
